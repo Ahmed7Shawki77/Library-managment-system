@@ -1,21 +1,22 @@
 <!DOCTYPE html>
-<!-- PAGE: Home page: welcome text, a quick search box and three short feature cards. -->
+<!-- PAGE: Login page = first page of the site (GitHub opens index.html first). Email + password form. Checked by js/login.js, then the user goes straight in. -->
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Library System</title>
+  <title>Log in</title>
   <link rel="stylesheet" href="css/style.css">
   <!-- theme.js is loaded first so the saved theme is applied before the page shows -->
   <script src="js/theme.js"></script>
+  <script src="js/login.js" defer></script>
 </head>
 <body>
   <!-- Top bar: site name, menu links and the dark/light theme button -->
   <header class="top"><div class="bar">
     <a class="brand" href="index.html">Library System</a>
     <nav aria-label="Main">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="login.html">Log in</a>
+      <a href="home.html">Home</a>
+      <a href="index.html" aria-current="page">Log in</a>
       <a href="register.html">Register</a>
     </nav>
     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
@@ -25,23 +26,27 @@
 
   <!-- Main content of the page -->
   <main class="wrap">
-    <section class="hero">
-      <h1>Library Management System</h1>
-      <p>Search books, borrow and return them, and reserve a book when every copy is out.</p>
-      <!-- The catalog needs a logged-in member. Point this form somewhere else if search should be public. -->
-      <form class="search" action="catalog.html" method="get">
-        <input type="search" name="q" placeholder="Title or author" aria-label="Search by title or author">
-        <select name="category" aria-label="Category"><option value="">All categories</option><option>Programming</option><option>Databases</option><option>Networks</option></select>
-        <button class="btn" type="submit">Search</button>
+    <div class="card narrow">
+      <h1>Log in</h1>
+      <!-- Members and librarians use this same form. The user picks one of the two buttons below
+           (it is sent to the server as the field "role"). For now js/login.js sends the user straight in (DEMO_MODE).
+           With a backend: set DEMO_MODE = false in js/login.js and put your login URL in action below. -->
+      <form id="login-form" action="#" method="post" novalidate>
+        <!-- Role buttons: the user chooses how to log in. "Member" is selected by default. -->
+        <fieldset class="role-box">
+          <legend>Log in as</legend>
+          <div class="roles">
+            <input type="radio" id="role-member" name="role" value="member" checked>
+            <label for="role-member">Member</label>
+            <input type="radio" id="role-librarian" name="role" value="librarian">
+            <label for="role-librarian">Librarian</label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error"><span class="err" id="email-error" aria-live="polite"></span></div>
+        <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-error"><span class="err" id="password-error" aria-live="polite"></span></div>
+        <button class="btn" type="submit">Log in</button>
       </form>
-    </section>
-    <div class="grid3">
-      <!-- Section: Search -->
-      <div class="card"><h2>Search</h2><p>Find books by title, author or category and see if a copy is available.</p></div>
-      <!-- Section: Borrow and return -->
-      <div class="card"><h2>Borrow and return</h2><p>Borrow up to 5 books at once, renew once, and follow your due dates.</p></div>
-      <!-- Section: Reserve -->
-      <div class="card"><h2>Reserve</h2><p>When every copy is borrowed, join the queue. The first person in line gets the book held for 2 days.</p></div>
+      <p class="note">No account yet? <a href="register.html">Register</a></p>
     </div>
   </main>
 </body>

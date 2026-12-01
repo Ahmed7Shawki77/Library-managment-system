@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- PAGE: Home page (public): welcome text, Log in / Register buttons and three short feature cards. -->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- theme.js is loaded first so the saved theme is applied before the page shows -->
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <!-- Top bar: site name, menu links and the dark/light theme button -->
+  <header class="top"><div class="bar">
+    <a class="brand" href="index.html">Library System</a>
+    <nav aria-label="Main">
+      <a href="home.html" aria-current="page">Home</a>
+      <a href="index.html">Log in</a>
+      <a href="register.html">Register</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+  </div></header>
+
+  <!-- Main content of the page -->
+  <main class="wrap">
+    <section class="hero">
+      <h1>Library Management System</h1>
+      <p>Search books, borrow and return them, and reserve a book when every copy is out.</p>
+      <!-- Search is only for logged-in members, so visitors are sent to log in or register. -->
+      <div class="actions">
+        <a class="btn" href="index.html">Log in</a>
+        <a class="btn alt" href="register.html">Register</a>
+      </div>
+    </section>
+    <div class="grid3">
+      <!-- Section: Search -->
+      <div class="card"><h2>Search</h2><p>Find books by title, author or category and see if a copy is available.</p></div>
+      <!-- Section: Borrow and return -->
+      <div class="card"><h2>Borrow and return</h2><p>Borrow up to 5 books at once, renew once, and follow your due dates.</p></div>
+      <!-- Section: Reserve -->
+      <div class="card"><h2>Reserve</h2><p>When every copy is borrowed, join the queue. The first person in line gets the book held for 2 days.</p></div>
+    </div>
+  </main>
+</body>
+</html>
