@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- PAGE: Borrowing history (member): every book the member borrowed, with due and return dates. -->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Borrowing history</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- theme.js is loaded first so the saved theme is applied before the page shows -->
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <!-- Top bar: site name, menu links and the dark/light theme button -->
+  <header class="top"><div class="bar">
+    <a class="brand" href="index.html">Library System</a>
+    <nav aria-label="Main">
+      <a href="catalog.html">Catalog</a>
+      <a href="member.html">My loans</a>
+      <a href="history.html" aria-current="page">History</a>
+      <a href="fines.html">Fines</a>
+      <a href="profile.html">Profile</a>
+      <a href="login.html">Log out</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+  </div></header>
+
+  <!-- Main content of the page -->
+  <main class="wrap">
+    <h1>Borrowing history</h1>
+    <div class="card tw">
+      <table>
+        <thead><tr><th>Book</th><th>Copy ID</th><th>Borrowed</th><th>Due date</th><th>Returned</th><th>Status</th></tr></thead>
+        <tbody>
+          <!-- SAMPLE ROWS -->
+          <tr><td>Introduction to Algorithms</td><td>COPY-011</td><td>2026-10-01</td><td>2026-10-15</td><td>2026-10-14</td><td><span class="badge ok">Returned</span></td></tr>
+          <tr><td>Clean Code</td><td>COPY-001</td><td>2026-11-15</td><td>2026-12-01</td><td>-</td><td><span class="badge warn">Borrowed</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

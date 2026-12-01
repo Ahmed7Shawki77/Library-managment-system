@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- PAGE: Catalog (member): search books by title, author or category and see if a copy is available. Borrow or Reserve from here. -->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalog</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- theme.js is loaded first so the saved theme is applied before the page shows -->
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <!-- Top bar: site name, menu links and the dark/light theme button -->
+  <header class="top"><div class="bar">
+    <a class="brand" href="index.html">Library System</a>
+    <nav aria-label="Main">
+      <a href="catalog.html" aria-current="page">Catalog</a>
+      <a href="member.html">My loans</a>
+      <a href="history.html">History</a>
+      <a href="fines.html">Fines</a>
+      <a href="profile.html">Profile</a>
+      <a href="login.html">Log out</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+  </div></header>
+
+  <!-- Main content of the page -->
+  <main class="wrap">
+    <h1>Book catalog</h1>
+    <form class="filters" action="catalog.html" method="get">
+      <input type="search" name="q" placeholder="Search by title or author" aria-label="Search by title or author">
+      <select name="category" aria-label="Category"><option value="">All categories</option><option>Programming</option><option>Databases</option><option>Networks</option></select>
+      <button class="btn" type="submit">Search</button>
+    </form>
+    <div class="card tw">
+      <table>
+        <thead><tr><th>Title</th><th>Author</th><th>Category</th><th>Copies available</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <!-- SAMPLE ROWS: replace with books from your backend -->
+          <tr><td>Clean Code</td><td>Robert C. Martin</td><td>Programming</td><td>2 of 3</td><td><span class="badge ok">Available</span></td>
+              <td class="actions"><a class="btn sm alt" href="bookdetails.html">Details</a><button class="btn sm" type="button">Borrow</button></td></tr>
+          <tr><td>Computer Networks</td><td>Andrew Tanenbaum</td><td>Networks</td><td>0 of 1</td><td><span class="badge bad">All borrowed</span></td>
+              <td class="actions"><a class="btn sm alt" href="bookdetails.html">Details</a><button class="btn sm" type="button">Reserve</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

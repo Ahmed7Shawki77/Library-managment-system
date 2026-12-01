@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- PAGE: My loans (member): books on loan with due dates, Return / Renew buttons, reminders and reservations. -->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My loans</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- theme.js is loaded first so the saved theme is applied before the page shows -->
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <!-- Top bar: site name, menu links and the dark/light theme button -->
+  <header class="top"><div class="bar">
+    <a class="brand" href="index.html">Library System</a>
+    <nav aria-label="Main">
+      <a href="catalog.html">Catalog</a>
+      <a href="member.html" aria-current="page">My loans</a>
+      <a href="history.html">History</a>
+      <a href="fines.html">Fines</a>
+      <a href="profile.html">Profile</a>
+      <a href="login.html">Log out</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+  </div></header>
+
+  <!-- Main content of the page -->
+  <main class="wrap">
+    <h1>My loans</h1>
+    <!-- Quick numbers -->
+    <div class="stats">
+      <div class="stat"><b>2 of 5</b><span>Books on loan</span></div>
+      <div class="stat"><b>1</b><span>Reservations</span></div>
+      <div class="stat"><b>0.00</b><span>Unpaid fines</span></div>
+    </div>
+    <!-- Section: Reminders -->
+    <div class="card">
+      <h2>Reminders</h2>
+      <!-- SAMPLE reminders: sent 2 days before the due date and again when overdue -->
+      <p class="alert">Clean Code is due in 2 days.</p>
+      <p class="alert">Computer Networks is overdue.</p>
+    </div>
+    <!-- Section: Current loans -->
+    <div class="card tw">
+      <h2>Current loans</h2>
+      <table>
+        <thead><tr><th>Book</th><th>Borrowed</th><th>Due date</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <!-- SAMPLE ROWS. Renew is allowed once, and only if nobody reserved the book. -->
+          <tr><td>Clean Code</td><td>2026-11-15</td><td>2026-12-01</td><td><span class="badge warn">Borrowed</span></td>
+              <td class="actions"><button class="btn sm" type="button">Return</button><button class="btn sm alt" type="button">Renew</button></td></tr>
+          <tr><td>Computer Networks</td><td>2026-11-05</td><td>2026-11-19</td><td><span class="badge bad">Overdue</span></td>
+              <td class="actions"><button class="btn sm" type="button">Return</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- Section: Reservations -->
+    <div class="card tw">
+      <h2>Reservations</h2>
+      <table>
+        <thead><tr><th>Book</th><th>Place in line</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <!-- SAMPLE ROW. When a copy comes back it is held for 2 days for the first person in line. -->
+          <tr><td>Database System Concepts</td><td>1</td><td><span class="badge ok">Ready, held until 2026-12-02</span></td><td><button class="btn sm alt" type="button">Cancel</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

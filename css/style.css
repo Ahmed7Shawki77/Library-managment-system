@@ -1,0 +1,108 @@
+/* Library Management System – one stylesheet.
+   Brand colors: navy #04183B, blue #2C92E5, pink #ED1F9E.
+   Change the variables below to re-skin everything. */
+:root {
+  --navy: #04183B; --blue: #2C92E5; --pink: #ED1F9E;
+  --bg: #f3f6fb; --card: #ffffff; --ink: #04183B; --muted: #4a5b78; --line: #d3dceb;
+  --link: #1766ad;                       /* darker blue so links stay readable on white */
+  --btn: #04183B; --btn-ink: #ffffff;
+}
+/* Dark theme: theme.js sets data-theme="dark" on the page and these colors take over. */
+[data-theme="dark"] {
+  --bg: #04183B; --card: #0b2350; --ink: #eaf2fb; --muted: #a9bbd6; --line: #1d3a6e;
+  --link: #2C92E5; --btn: #2C92E5; --btn-ink: #04183B;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+body { margin: 0; font: 1rem/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); }
+a { color: var(--link); }
+h1 { font-size: 1.7rem; margin: 0 0 1rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin: 0 0 .75rem; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* ---------- Top bar ----------
+   The navy bar at the top with the site name, the menu and the theme button.
+   The pink line under it is the border-bottom. */
+.top { background: var(--navy); color: #fff; border-bottom: 3px solid var(--pink); }
+.bar { max-width: 1100px; margin: 0 auto; padding: .6rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }
+.brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 1.1rem; }
+.bar nav { display: flex; flex-wrap: wrap; gap: .25rem .9rem; margin-left: auto; }
+.bar nav a { color: #fff; text-decoration: none; padding: .25rem 0; border-bottom: 2px solid transparent; font-size: .95rem; }
+.bar nav a:hover, .bar nav a[aria-current="page"] { border-bottom-color: var(--blue); }
+.theme-toggle { width: 38px; height: 38px; display: grid; place-items: center; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; cursor: pointer; }
+.theme-toggle:hover { border-color: var(--blue); }
+
+/* ---------- Page layout ----------
+   .wrap keeps the content in the middle; .card is the white box used everywhere;
+   .grid2 / .grid3 / .stats put boxes side by side on wide screens
+   and stack them on phones. */
+.wrap { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem; margin-bottom: 1.25rem; }
+.narrow { max-width: 440px; margin: 1rem auto; }
+.grid2, .grid3, .stats { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .grid2 { grid-template-columns: 1fr 1fr; } .grid3 { grid-template-columns: repeat(3, 1fr); } .stats { grid-template-columns: repeat(4, 1fr); } }
+.stats { grid-template-columns: repeat(2, 1fr); }
+.stat { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 8px; padding: .9rem 1rem; }
+.stat b { display: block; font-size: 1.6rem; }
+.stat span { color: var(--muted); font-size: .9rem; }
+.hero { padding: 1.5rem 0 1rem; }
+.hero p { color: var(--muted); max-width: 52ch; }
+.note { color: var(--muted); font-size: .92rem; }
+.alert { border-left: 5px solid var(--pink); background: var(--card); padding: .6rem .9rem; margin: 0 0 .75rem; border-radius: 0 6px 6px 0; }
+
+/* ---------- Forms ----------
+   Labels, inputs and the small red-ish error text under a field. */
+.field { margin-bottom: 1rem; }
+label { display: block; font-weight: 600; margin-bottom: .3rem; font-size: .92rem; }
+input, select { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: .6rem .75rem; }
+input[aria-invalid="true"] { border-color: var(--pink); border-width: 2px; }
+.err { display: block; min-height: 1.2em; color: var(--ink); font-size: .85rem; font-weight: 600; }
+.err:not(:empty)::before { content: "! "; color: var(--pink); }
+.search, .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+.search input, .filters input { flex: 1 1 220px; width: auto; }
+.search select, .filters select { width: auto; }
+.cols { display: grid; gap: 0 1rem; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .cols { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Buttons ----------
+   .btn is the normal button, .alt is the outlined one, .danger is pink (delete/remove),
+   .sm makes a button smaller so it fits inside table rows. */
+.btn { display: inline-block; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; background: var(--btn); color: var(--btn-ink); border: 2px solid var(--btn); border-radius: 6px; padding: .55rem 1rem; }
+.btn:hover { filter: brightness(1.12); }
+.btn.alt { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.alt:hover { border-color: var(--blue); }
+.btn.danger { background: var(--pink); border-color: var(--pink); color: var(--navy); }
+.btn.sm { padding: .25rem .65rem; font-size: .85rem; }
+
+/* ---------- Tables and badges ----------
+   Tables scroll sideways on small screens (.tw wrapper).
+   Badges are the small status labels: ok = blue, bad = pink, warn = outlined. */
+.tw { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+th, td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; }
+.badge { display: inline-block; padding: .05rem .6rem; border-radius: 99px; font-size: .78rem; font-weight: 700; background: var(--line); color: var(--ink); }
+/* Good status: available, returned, paid, active */
+.badge.ok { background: var(--blue); color: var(--navy); }
+/* Problem status: overdue, unpaid, suspended, lost/damaged */
+.badge.bad { background: var(--pink); color: var(--navy); }
+/* In-between status: borrowed, reserved */
+.badge.warn { background: transparent; border: 2px solid var(--blue); color: var(--ink); }
+dl.meta { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1.25rem; margin: 0 0 1rem; }
+dl.meta dt { color: var(--muted); } dl.meta dd { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- Role buttons on the login page ----------
+   Two big buttons: "Member" and "Librarian". They are real radio buttons hidden
+   behind labels, so the keyboard (arrow keys) and screen readers still work.
+   The chosen one is filled with the main button color. */
+.role-box { border: 0; padding: 0; margin: 0 0 1rem; }
+.role-box legend { padding: 0; margin-bottom: .3rem; font-weight: 600; font-size: .92rem; }
+.roles { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.roles input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.roles label { margin: 0; padding: .65rem .5rem; text-align: center; cursor: pointer; font-weight: 600; background: var(--bg); border: 2px solid var(--line); border-radius: 6px; }
+.roles label:hover { border-color: var(--blue); }
+.roles input:checked + label { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+.roles input:focus-visible + label { outline: 3px solid var(--blue); outline-offset: 2px; }

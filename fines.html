@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- PAGE: My fines (member): unpaid fines for late books, with a Pay button. -->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My fines</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- theme.js is loaded first so the saved theme is applied before the page shows -->
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <!-- Top bar: site name, menu links and the dark/light theme button -->
+  <header class="top"><div class="bar">
+    <a class="brand" href="index.html">Library System</a>
+    <nav aria-label="Main">
+      <a href="catalog.html">Catalog</a>
+      <a href="member.html">My loans</a>
+      <a href="history.html">History</a>
+      <a href="fines.html" aria-current="page">Fines</a>
+      <a href="profile.html">Profile</a>
+      <a href="login.html">Log out</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+  </div></header>
+
+  <!-- Main content of the page -->
+  <main class="wrap">
+    <h1>My fines</h1>
+    <div class="card tw">
+      <table>
+        <thead><tr><th>Book</th><th>Days late</th><th>Fine</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <!-- SAMPLE ROW. After you pay, the librarian marks the fine as paid. -->
+          <tr><td>Computer Networks</td><td>3</td><td>15.00</td><td><span class="badge bad">Unpaid</span></td><td><button class="btn sm" type="button">Pay</button></td></tr>
+        </tbody>
+      </table>
+      <p><b>Total unpaid: 15.00</b></p>
+      <p class="note">You cannot borrow or renew books while you have unpaid fines.</p>
+    </div>
+  </main>
+</body>
+</html>

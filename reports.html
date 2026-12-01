@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- PAGE: Reports (librarian): most borrowed books, overdue loans, fines collected, active members per month. -->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- theme.js is loaded first so the saved theme is applied before the page shows -->
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <!-- Top bar: site name, menu links and the dark/light theme button -->
+  <header class="top"><div class="bar">
+    <a class="brand" href="index.html">Library System</a>
+    <nav aria-label="Main">
+      <a href="librarian.html">Dashboard</a>
+      <a href="books.html">Books</a>
+      <a href="members.html">Members</a>
+      <a href="overdue.html">Overdue and fines</a>
+      <a href="reports.html" aria-current="page">Reports</a>
+      <a href="login.html">Log out</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+  </div></header>
+
+  <!-- Main content of the page -->
+  <main class="wrap">
+    <h1>Reports</h1>
+    <form class="filters" action="#" method="get">
+      <label for="from" class="note">From</label><input id="from" name="from" type="date" style="flex:0 1 170px">
+      <label for="to" class="note">To</label><input id="to" name="to" type="date" style="flex:0 1 170px">
+      <button class="btn" type="submit">Show</button>
+    </form>
+    <div class="grid2">
+      <!-- Section: Most borrowed books -->
+      <div class="card tw"><h2>Most borrowed books</h2>
+        <table><thead><tr><th>Book</th><th>Times borrowed</th></tr></thead><tbody>
+          <!-- SAMPLE ROWS -->
+          <tr><td>Clean Code</td><td>24</td></tr><tr><td>Computer Networks</td><td>17</td></tr>
+        </tbody></table></div>
+      <!-- Section: Overdue loans -->
+      <div class="card tw"><h2>Overdue loans</h2>
+        <table><thead><tr><th>Member</th><th>Book</th><th>Days late</th></tr></thead><tbody>
+          <!-- SAMPLE ROWS -->
+          <tr><td>Sample Member</td><td>Computer Networks</td><td>10</td></tr>
+        </tbody></table></div>
+      <!-- Section: Total fines collected -->
+      <div class="card"><h2>Total fines collected</h2><p class="stat"><b>350.00</b></p></div>
+      <!-- Section: Active members per month -->
+      <div class="card tw"><h2>Active members per month</h2>
+        <table><thead><tr><th>Month</th><th>Active members</th></tr></thead><tbody>
+          <!-- SAMPLE ROWS -->
+          <tr><td>2026-10</td><td>42</td></tr><tr><td>2026-11</td><td>47</td></tr>
+        </tbody></table></div>
+    </div>
+  </main>
+</body>
+</html>

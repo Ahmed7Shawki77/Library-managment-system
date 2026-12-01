@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- PAGE: Login page: email + password form. Checked by js/login.js, then the user goes straight in. -->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- theme.js is loaded first so the saved theme is applied before the page shows -->
+  <script src="js/theme.js"></script>
+  <script src="js/login.js" defer></script>
+</head>
+<body>
+  <!-- Top bar: site name, menu links and the dark/light theme button -->
+  <header class="top"><div class="bar">
+    <a class="brand" href="index.html">Library System</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="login.html" aria-current="page">Log in</a>
+      <a href="register.html">Register</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+  </div></header>
+
+  <!-- Main content of the page -->
+  <main class="wrap">
+    <div class="card narrow">
+      <h1>Log in</h1>
+      <!-- Members and librarians use this same form. The user picks one of the two buttons below
+           (it is sent to the server as the field "role"). For now js/login.js sends the user straight in (DEMO_MODE).
+           With a backend: set DEMO_MODE = false in js/login.js and put your login URL in action below. -->
+      <form id="login-form" action="#" method="post" novalidate>
+        <!-- Role buttons: the user chooses how to log in. "Member" is selected by default. -->
+        <fieldset class="role-box">
+          <legend>Log in as</legend>
+          <div class="roles">
+            <input type="radio" id="role-member" name="role" value="member" checked>
+            <label for="role-member">Member</label>
+            <input type="radio" id="role-librarian" name="role" value="librarian">
+            <label for="role-librarian">Librarian</label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error"><span class="err" id="email-error" aria-live="polite"></span></div>
+        <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-error"><span class="err" id="password-error" aria-live="polite"></span></div>
+        <button class="btn" type="submit">Log in</button>
+      </form>
+      <p class="note">No account yet? <a href="register.html">Register</a></p>
+    </div>
+  </main>
+</body>
+</html>

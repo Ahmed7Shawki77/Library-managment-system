@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- PAGE: Profile (member): edit name, email and phone, or change the password. -->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- theme.js is loaded first so the saved theme is applied before the page shows -->
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <!-- Top bar: site name, menu links and the dark/light theme button -->
+  <header class="top"><div class="bar">
+    <a class="brand" href="index.html">Library System</a>
+    <nav aria-label="Main">
+      <a href="catalog.html">Catalog</a>
+      <a href="member.html">My loans</a>
+      <a href="history.html">History</a>
+      <a href="fines.html">Fines</a>
+      <a href="profile.html" aria-current="page">Profile</a>
+      <a href="login.html">Log out</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+  </div></header>
+
+  <!-- Main content of the page -->
+  <main class="wrap">
+    <h1>My profile</h1>
+    <div class="grid2">
+      <!-- Section: Edit profile -->
+      <form class="card" action="#" method="post">
+        <h2>Edit profile</h2>
+        <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" required></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required></div>
+        <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" pattern="\+?[0-9 ]{7,20}" required></div>
+        <button class="btn" type="submit">Save</button>
+      </form>
+      <!-- Section: Change password -->
+      <form class="card" action="#" method="post">
+        <h2>Change password</h2>
+        <div class="field"><label for="current">Current password</label><input id="current" name="current" type="password" autocomplete="current-password" required></div>
+        <div class="field"><label for="new">New password</label><input id="new" name="new" type="password" autocomplete="new-password" minlength="8" required></div>
+        <button class="btn" type="submit">Change password</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

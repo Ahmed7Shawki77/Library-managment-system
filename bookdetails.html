@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- PAGE: Book details (member): full info for one book, plus every copy with its own ID and status. -->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book details</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- theme.js is loaded first so the saved theme is applied before the page shows -->
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <!-- Top bar: site name, menu links and the dark/light theme button -->
+  <header class="top"><div class="bar">
+    <a class="brand" href="index.html">Library System</a>
+    <nav aria-label="Main">
+      <a href="catalog.html">Catalog</a>
+      <a href="member.html">My loans</a>
+      <a href="history.html">History</a>
+      <a href="fines.html">Fines</a>
+      <a href="profile.html">Profile</a>
+      <a href="login.html">Log out</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+  </div></header>
+
+  <!-- Main content of the page -->
+  <main class="wrap">
+    <p><a href="catalog.html">Back to catalog</a></p>
+    <div class="card">
+      <h1>Clean Code</h1>
+      <dl class="meta">
+        <dt>Author</dt><dd>Robert C. Martin</dd>
+        <dt>Category</dt><dd>Programming</dd>
+        <dt>ISBN</dt><dd>000-0000000001</dd>
+        <dt>Copies available</dt><dd>2 of 3</dd>
+      </dl>
+      <p>Short description of the book goes here.</p>
+      <div class="actions"><button class="btn" type="button">Borrow</button><button class="btn alt" type="button">Reserve</button></div>
+      <p class="note">You can have up to 5 books at once. Unpaid fines block borrowing and renewing.</p>
+    </div>
+    <!-- Section: Copies -->
+    <div class="card tw">
+      <h2>Copies</h2>
+      <table>
+        <thead><tr><th>Copy ID</th><th>Status</th></tr></thead>
+        <tbody>
+          <!-- SAMPLE ROWS: one per copy. Statuses: available, borrowed, reserved, lost/damaged -->
+          <tr><td>COPY-001</td><td><span class="badge ok">Available</span></td></tr>
+          <tr><td>COPY-002</td><td><span class="badge warn">Borrowed</span></td></tr>
+          <tr><td>COPY-003</td><td><span class="badge warn">Reserved</span></td></tr>
+          <tr><td>COPY-004</td><td><span class="badge bad">Lost / damaged</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- PAGE: Manage books (librarian): add, update or remove books, and set the status of each copy. -->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage books</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- theme.js is loaded first so the saved theme is applied before the page shows -->
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <!-- Top bar: site name, menu links and the dark/light theme button -->
+  <header class="top"><div class="bar">
+    <a class="brand" href="index.html">Library System</a>
+    <nav aria-label="Main">
+      <a href="librarian.html">Dashboard</a>
+      <a href="books.html" aria-current="page">Books</a>
+      <a href="members.html">Members</a>
+      <a href="overdue.html">Overdue and fines</a>
+      <a href="reports.html">Reports</a>
+      <a href="login.html">Log out</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+  </div></header>
+
+  <!-- Main content of the page -->
+  <main class="wrap">
+    <h1>Manage books</h1>
+    <!-- Section: Add or update a book -->
+    <form class="card" action="#" method="post">
+      <h2>Add or update a book</h2>
+      <div class="cols">
+        <div class="field"><label for="title">Title</label><input id="title" name="title" type="text" required></div>
+        <div class="field"><label for="author">Author</label><input id="author" name="author" type="text" required></div>
+        <div class="field"><label for="category">Category</label><input id="category" name="category" type="text"></div>
+        <div class="field"><label for="isbn">ISBN</label><input id="isbn" name="isbn" type="text"></div>
+        <div class="field"><label for="copies">Number of copies</label><input id="copies" name="copies" type="number" min="1" value="1"></div>
+      </div>
+      <button class="btn" type="submit">Save book</button>
+    </form>
+    <!-- Section: Books -->
+    <div class="card tw">
+      <h2>Books</h2>
+      <table>
+        <thead><tr><th>Title</th><th>Author</th><th>Category</th><th>Copies</th><th></th></tr></thead>
+        <tbody>
+          <!-- SAMPLE ROWS -->
+          <tr><td>Clean Code</td><td>Robert C. Martin</td><td>Programming</td><td>3</td><td class="actions"><button class="btn sm alt" type="button">Edit</button><button class="btn sm danger" type="button">Remove</button></td></tr>
+          <tr><td>Computer Networks</td><td>Andrew Tanenbaum</td><td>Networks</td><td>1</td><td class="actions"><button class="btn sm alt" type="button">Edit</button><button class="btn sm danger" type="button">Remove</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- Section: Copies -->
+    <div class="card tw">
+      <h2>Copies</h2>
+      <table>
+        <thead><tr><th>Copy ID</th><th>Book</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <!-- SAMPLE ROWS: every copy has its own ID and status -->
+          <tr><td>COPY-001</td><td>Clean Code</td>
+              <td><select aria-label="Status of COPY-001"><option selected>Available</option><option>Borrowed</option><option>Reserved</option><option>Lost / damaged</option></select></td>
+              <td><button class="btn sm" type="button">Save</button></td></tr>
+          <tr><td>COPY-002</td><td>Clean Code</td>
+              <td><select aria-label="Status of COPY-002"><option>Available</option><option selected>Borrowed</option><option>Reserved</option><option>Lost / damaged</option></select></td>
+              <td><button class="btn sm" type="button">Save</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

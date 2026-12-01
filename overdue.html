@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- PAGE: Overdue loans and fines (librarian): late books, the fine for each one, and Mark as paid. -->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overdue and fines</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- theme.js is loaded first so the saved theme is applied before the page shows -->
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <!-- Top bar: site name, menu links and the dark/light theme button -->
+  <header class="top"><div class="bar">
+    <a class="brand" href="index.html">Library System</a>
+    <nav aria-label="Main">
+      <a href="librarian.html">Dashboard</a>
+      <a href="books.html">Books</a>
+      <a href="members.html">Members</a>
+      <a href="overdue.html" aria-current="page">Overdue and fines</a>
+      <a href="reports.html">Reports</a>
+      <a href="login.html">Log out</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+  </div></header>
+
+  <!-- Main content of the page -->
+  <main class="wrap">
+    <h1>Overdue loans and fines</h1>
+    <div class="card tw">
+      <table>
+        <thead><tr><th>Member</th><th>Book</th><th>Due date</th><th>Days late</th><th>Fine</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <!-- SAMPLE ROWS: the system finds overdue books and calculates each fine -->
+          <tr><td>Sample Member</td><td>Computer Networks</td><td>2026-11-19</td><td>10</td><td>50.00</td><td><span class="badge bad">Unpaid</span></td><td><button class="btn sm" type="button">Mark as paid</button></td></tr>
+          <tr><td>Another Member</td><td>Digital Design</td><td>2026-11-10</td><td>19</td><td>95.00</td><td><span class="badge ok">Paid</span></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
